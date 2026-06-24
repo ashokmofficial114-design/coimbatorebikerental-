@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Bike Rental Coimbatore — Ride the Nilgiris</title>
+  <meta name="description" content="Premium motorcycle and scooter rentals in Coimbatore. Royal Enfields, KTMs, Yamahas and more for your Ooty and Western Ghats ride." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a1a;
+      --surface: #f7f5f2;
+      --card: #ffffff;
+      --soft: #f0ede8;
+      --accent: #e63e2f;
+      --accent2: #ff6b35;
+      --gold: #c8922a;
+      --muted: #6b6560;
+      --border: rgba(0,0,0,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--ink);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 56px;
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 700;
+      color: #fff; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--accent); color: #fff !important;
+      padding: 6px 16px; border-radius: 6px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--ink);
+      color: #fff;
+      padding: 64px 24px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(230,62,47,0.18) 0%, transparent 60%);
+    }
+    .hero-inner { max-width: 680px; position: relative; }
+    .eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 16px; display: block;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(48px, 10vw, 80px);
+      font-weight: 700; line-height: 1;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+    .hero p {
+      font-size: 16px; color: rgba(255,255,255,0.65);
+      max-width: 480px; margin-bottom: 36px;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 6px 14px; border-radius: 99px;
+      font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85);
+    }
+    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+    /* ── FEATURES STRIP ── */
+    .features-strip {
+      background: var(--accent);
+      padding: 0 24px;
+    }
+    .features-strip-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .feat-item {
+      padding: 20px 16px;
+      display: flex; align-items: center; gap: 12px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+    .feat-item:last-child { border-right: none; }
+    .feat-icon { font-size: 22px; flex-shrink: 0; }
+    .feat-text strong { display: block; font-size: 13px; font-weight: 600; color: #fff; }
+    .feat-text span { font-size: 11px; color: rgba(255,255,255,0.8); }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 72px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 8px; display: block;
+    }
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; text-transform: uppercase;
+      line-height: 1.05; margin-bottom: 40px;
+    }
+
+    /* ── FLEET ── */
+    .fleet-bg { background: var(--soft); }
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .bike-card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .bike-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .bike-card-body { padding: 16px; }
+    .bike-category {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+    }
+    .bike-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 700;
+      line-height: 1.1; margin-bottom: 12px;
+    }
+    .bike-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px;
+    }
+    .bike-price {
+      font-size: 22px; font-weight: 700; color: var(--ink);
+    }
+    .bike-price span {
+      font-size: 11px; font-weight: 500; color: var(--muted);
+      display: block; margin-top: -2px;
+    }
+    .btn-book {
+      background: var(--ink); color: #fff;
+      border: none; border-radius: 8px;
+      padding: 8px 18px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-book:hover { background: var(--accent); }
+    .badge-multi {
+      background: #fff3e0;
+      color: #c8922a;
+      border: 1px solid #f0d090;
+      font-size: 10px; font-weight: 600;
+      padding: 2px 8px; border-radius: 4px;
+      margin-bottom: 6px; display: inline-block;
+    }
+
+    /* Colour band per category */
+    .cat-scooter  .bike-name { color: #1a6bab; }
+    .cat-commuter .bike-name { color: #2e8a4a; }
+    .cat-sports   .bike-name { color: var(--accent); }
+    .cat-mid      .bike-name { color: #7b3fa0; }
+    .cat-adventure .bike-name { color: var(--gold); }
+    .cat-premium  .bike-name { color: #c0392b; }
+
+    .cat-bar {
+      height: 4px; width: 100%;
+    }
+    .cat-scooter  .cat-bar { background: #1a6bab; }
+    .cat-commuter .cat-bar { background: #2e8a4a; }
+    .cat-sports   .cat-bar { background: var(--accent); }
+    .cat-mid      .cat-bar { background: #7b3fa0; }
+    .cat-adventure .cat-bar { background: var(--gold); }
+    .cat-premium  .cat-bar { background: #c0392b; }
+
+    /* ── PRICING TABLE ── */
+    .pricing-table {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+    .pricing-head {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      background: var(--ink);
+      color: rgba(255,255,255,0.6);
+      padding: 12px 20px;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .pricing-head span:not(:first-child) { text-align: right; }
+    .pricing-row {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .pricing-row:last-child { border-bottom: none; }
+    .pricing-row:nth-child(even) { background: var(--soft); }
+    .pricing-bike { font-weight: 600; font-size: 14px; }
+    .pricing-bike small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+    .pricing-price { text-align: right; font-weight: 700; font-size: 16px; }
+    .pricing-note { text-align: right; font-size: 12px; color: var(--muted); }
+
+    /* ── TERMS / FEATURES SECTION ── */
+    .terms-bg { background: var(--ink); color: #fff; }
+    .terms-bg h2 { color: #fff; }
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .term-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 22px 20px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .term-icon { font-size: 28px; flex-shrink: 0; }
+    .term-card h4 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .term-card p { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+    .term-highlight { color: var(--accent); font-weight: 600; }
+
+    /* ── HOW IT WORKS ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .step { padding-top: 16px; border-top: 2px solid var(--accent); }
+    .step-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .step h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-section { background: var(--soft); text-align: center; }
+    blockquote {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 600; line-height: 1.2;
+      max-width: 760px; margin: 0 auto 20px;
+    }
+    cite { font-style: normal; font-size: 13px; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,0.5);
+      padding: 48px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .footer-brand .nav-logo { font-size: 18px; margin-bottom: 8px; }
+    .footer-brand p { font-size: 12px; max-width: 260px; line-height: 1.6; }
+    .footer-links h5 { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 14px; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { font-size: 13px; margin-bottom: 8px; color: rgba(255,255,255,0.55); }
+    .footer-bottom {
+      max-width: 1100px; margin: 32px auto 0;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 11px; }
+    .footer-bottom a { color: rgba(255,255,255,0.45); text-decoration: none; margin-left: 16px; font-size: 12px; }
+    .footer-bottom a:hover { color: #fff; }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 54px; height: 54px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: transform 0.2s;
+      z-index: 200;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ── BIKE MARQUEE HERO BG ── */
+    .bike-marquee-wrap {
+      position: absolute; inset: 0;
+      overflow: hidden; pointer-events: none;
+      opacity: 0.07;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .bike-marquee {
+      display: flex; gap: 32px; white-space: nowrap;
+      animation: marquee 18s linear infinite;
+      font-size: 64px; line-height: 1;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── CAR SECTION ── */
+    .car-bg { background: #0f1923; }
+    .car-bg h2 { color: #fff; }
+    .car-bg .section-label { color: #4db8ff; }
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .car-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .car-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+    .car-type-bar { height: 4px; width: 100%; background: #4db8ff; }
+    .car-card-body { padding: 16px; }
+    .car-category { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+    .car-name { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 12px; }
+    .car-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .car-price { font-size: 20px; font-weight: 700; color: #4db8ff; }
+    .car-price span { font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.45); display: block; }
+    .btn-car {
+      background: #4db8ff; color: #0f1923;
+      border: none; border-radius: 8px;
+      padding: 8px 16px; font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: background 0.2s;
+    }
+    .btn-car:hover { background: #7fcfff; }
+    .car-km-badge {
+      display: inline-block; margin-top: 8px;
+      background: rgba(77,184,255,0.12); border: 1px solid rgba(77,184,255,0.25);
+      color: #4db8ff; font-size: 10px; font-weight: 600;
+      padding: 3px 8px; border-radius: 4px;
+    }
+
+    /* nav update for cars */
+    @media (max-width: 700px) {
+      .features-strip-inner { grid-template-columns: repeat(2, 1fr); }
+      .feat-item:nth-child(2) { border-right: none; }
+      .nav-links { display: none; }
+      .pricing-head { grid-template-columns: 2fr 1fr; }
+      .pricing-row { grid-template-columns: 2fr 1fr; }
+      .pricing-note { display: none; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dream<span>Bike</span> Rental</div>
+  <div class="nav-links">
+    <a href="#fleet">Bikes</a>
+    <a href="#cars">Cars</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#terms">Rules</a>
+    <a href="#book">Book Now</a>
+    <a href="https://wa.me/919384302288" class="nav-cta">WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Scrolling bikes background -->
+  <div class="bike-marquee-wrap" aria-hidden="true">
+    <div class="bike-marquee">
+      <span>🏍️</span><span>🏍️</span><span>🏍️</span><span>🏍️</span><span>🏍️</span>
+      <span>🏍️</span><span>🏍️</span><span>🏍️</span><span>🏍️</span><span>🏍️</span>
+      <span>🏍️</span><span>🏍️</span><span>🏍️</span><span>🏍️</span><span>🏍️</span>
+      <span>🏍️</span><span>🏍️</span><span>🏍️</span><span>🏍️</span><span>🏍️</span>
+    </div>
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow">Coimbatore · Tamil Nadu</span>
+    <h1>Make the Memories with <em>Dream Bike Rentals</em></h1>
+    <p>Bikes &amp; Cars for rent. Scooters to superbikes, hatchbacks to SUVs. Your ride to Ooty, Coonoor, and Valparai starts here.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+      <a href="#fleet" style="background:var(--accent);color:#fff;padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">View Bikes</a>
+      <a href="#cars" style="background:rgba(255,255,255,0.12);color:#fff;padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.2);">View Cars</a>
+      <a href="#book" style="background:rgba(255,255,255,0.12);color:#fff;padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.2);">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="features-strip-inner">
+    <div class="feat-item">
+      <span class="feat-icon">🛣️</span>
+      <div class="feat-text">
+        <strong>Unlimited KM</strong>
+        <span>No mileage cap. Explore freely.</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <span class="feat-icon">🕐</span>
+      <div class="feat-text">
+        <strong>24-Hour Slots</strong>
+        <span>Full day from pickup time.</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <span class="feat-icon">⛑️</span>
+      <div class="feat-text">
+        <strong>Safety Helmet</strong>
+        <span>ISI helmet provided free.</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <span class="feat-icon">🚚</span>
+      <div class="feat-text">
+        <strong>Pickup &amp; Drop</strong>
+        <span>Chargeable doorstep service.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLEET -->
+<section class="fleet-bg" id="fleet">
+  <div class="section-inner">
+    <span class="section-label">The Fleet</span>
+    <h2>16 bikes. Every ride covered.</h2>
+
+    <div class="fleet-grid">
+
+      <!-- SCOOTERS -->
+      <div class="bike-card cat-scooter">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Scooter · 125cc</div>
+          <div class="bike-name">Suzuki Access 125</div>
+          <div class="badge-multi">2 variants available</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹699<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px;">Variant 1: ₹799 &nbsp;|&nbsp; Variant 2: ₹699</div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-scooter">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Scooter · 110cc</div>
+          <div class="bike-name">TVS Scooty</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹800<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMUTER -->
+      <div class="bike-card cat-commuter">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Commuter · 125cc</div>
+          <div class="bike-name">Honda Shine</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹900<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-commuter">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Street · 150cc</div>
+          <div class="bike-name">Bajaj Pulsar</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,200<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-commuter">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Street · 200cc</div>
+          <div class="bike-name">NS 200</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,600<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPORTS -->
+      <div class="bike-card cat-sports">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Sports · 155cc · ABS</div>
+          <div class="bike-name">Gixxer SF ABS</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,200<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-sports">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Sports · 155cc</div>
+          <div class="bike-name">TVS XPulse</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,500<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MID-RANGE -->
+      <div class="bike-card cat-mid">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Supersport · 155cc</div>
+          <div class="bike-name">Yamaha R15 V4</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,800<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-mid">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Supersport · 155cc</div>
+          <div class="bike-name">Yamaha R15 V3 Blue</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,600<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-mid">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Naked · 200cc</div>
+          <div class="bike-name">KTM Duke 200</div>
+          <div class="badge-multi">3 models available · ₹1,800 each</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,800<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-mid">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Naked · 160cc</div>
+          <div class="bike-name">Yamaha MT</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,600<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADVENTURE -->
+      <div class="bike-card cat-adventure">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Cruiser · 500cc</div>
+          <div class="bike-name">RE Classic 500</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,800<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-adventure">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Adventure · 411cc</div>
+          <div class="bike-name">RE Himalayan</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹2,600<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="bike-card cat-premium">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Supersport · 321cc</div>
+          <div class="bike-name">Yamaha R3</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹2,300<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card cat-premium">
+        <div class="cat-bar"></div>
+        <div class="bike-card-body">
+          <div class="bike-category">Neo-Retro · 650cc</div>
+          <div class="bike-name">RE GT 650</div>
+          <div class="bike-footer">
+            <div class="bike-price">₹3,000<span>per day</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING TABLE -->
+<section id="pricing">
+  <div class="section-inner">
+    <span class="section-label">Pricing · No Surprises</span>
+    <h2>Flat daily rates. No hidden charges.</h2>
+
+    <div class="pricing-table">
+      <div class="pricing-head">
+        <span>Bike</span>
+        <span>Daily Rate</span>
+        <span>Notes</span>
+      </div>
+
+      <div class="pricing-row"><div class="pricing-bike">Suzuki Access 125<small>Variant 1</small></div><div class="pricing-price">₹799</div><div class="pricing-note">Scooter</div></div>
+      <div class="pricing-row"><div class="pricing-bike">Suzuki Access 125<small>Variant 2</small></div><div class="pricing-price">₹699</div><div class="pricing-note">Scooter</div></div>
+      <div class="pricing-row"><div class="pricing-bike">TVS Scooty</div><div class="pricing-price">₹800</div><div class="pricing-note">Scooter</div></div>
+      <div class="pricing-row"><div class="pricing-bike">Honda Shine</div><div class="pricing-price">₹900</div><div class="pricing-note">Commuter</div></div>
+      <div class="pricing-row"><div class="pricing-bike">Bajaj Pulsar</div><div class="pricing-price">₹1,200</div><div class="pricing-note">Street</div></div>
+      <div class="pricing-row"><div class="pricing-bike">Gixxer SF ABS</div><div class="pricing-price">₹1,200</div><div class="pricing-note">Sports · ABS</div></div>
+      <div class="pricing-row"><div class="pricing-bike">TVS XPulse</div><div class="pricing-price">₹1,500</div><div class="pricing-note">Sports</div></div>
+      <div class="pricing-row"><div class="pricing-bike">Yamaha R15 V3 Blue</div><div class="pricing-price">₹1,600</div><div class="pricing-note">Supersport</div></div>
+      <div class="pricing-row"><div class="pricing-bike">Yamaha MT</div><div class="pricing-price">₹1,600</div><div class="pricing-note">Naked</div></div>
+      <div class="pricing-row"><div class="pricing-bike">NS 200</div><div class="pricing-price">₹1,600</div><div class="pricing-note">Street</div></div>
+      <div class="pricing-row"><div class="pricing-bike">Yamaha R15 V4</div><div class="pricing-price">₹1,800</div><div class="pricing-note">Supersport</div></div>
+      <div class="pricing-row"><div class="pricing-bike">KTM Duke 200<small>3 models available</small></div><div class="pricing-price">₹1,800</div><div class="pricing-note">Naked</div></div>
+      <div class="pricing-row"><div class="pricing-bike">RE Classic 500</div><div class="pricing-price">₹1,800</div><div class="pricing-note">Cruiser</div></div>
+      <div class="pricing-row"><div class="pricing-bike">Yamaha R3</div><div class="pricing-price">₹2,300</div><div class="pricing-note">Supersport</div></div>
+      <div class="pricing-row"><div class="pricing-bike">RE Himalayan</div><div class="pricing-price">₹2,600</div><div class="pricing-note">Adventure</div></div>
+      <div class="pricing-row"><div class="pricing-bike">RE GT 650</div><div class="pricing-price">₹3,000</div><div class="pricing-note">Premium</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAR RENTAL -->
+<section class="car-bg" id="cars">
+  <div class="section-inner">
+    <span class="section-label">Car Rental</span>
+    <h2>Need More Space? Rent a Car.</h2>
+    <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-top:-24px;margin-bottom:36px;">All cars include 300 km/day limit. Extra km charged separately. Fuel at your expense.</p>
+
+    <div class="car-grid">
+
+      <div class="car-card">
+        <div class="car-type-bar" style="background:#4db8ff;"></div>
+        <div class="car-card-body">
+          <div class="car-category">Hatchback · Petrol/CNG</div>
+          <div class="car-name">Maruti Swift</div>
+          <div class="car-footer">
+            <div class="car-price">₹2,200<span>per day</span></div>
+            <button class="btn-car" onclick="window.open('https://wa.me/919384302288?text=I want to book Maruti Swift','_blank')">Book Now</button>
+          </div>
+          <div class="car-km-badge">300 km included</div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-type-bar" style="background:#4db8ff;"></div>
+        <div class="car-card-body">
+          <div class="car-category">Hatchback · Petrol</div>
+          <div class="car-name">Hyundai i20</div>
+          <div class="car-footer">
+            <div class="car-price">₹2,200<span>per day</span></div>
+            <button class="btn-car" onclick="window.open('https://wa.me/919384302288?text=I want to book Hyundai i20','_blank')">Book Now</button>
+          </div>
+          <div class="car-km-badge">300 km included</div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-type-bar" style="background:#34c97e;"></div>
+        <div class="car-card-body">
+          <div class="car-category">Sedan · Petrol</div>
+          <div class="car-name">Honda City</div>
+          <div class="car-footer">
+            <div class="car-price">₹2,600<span>per day</span></div>
+            <button class="btn-car" style="background:#34c97e;" onclick="window.open('https://wa.me/919384302288?text=I want to book Honda City','_blank')">Book Now</button>
+          </div>
+          <div class="car-km-badge" style="background:rgba(52,201,126,0.12);border-color:rgba(52,201,126,0.25);color:#34c97e;">300 km included</div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-type-bar" style="background:#34c97e;"></div>
+        <div class="car-card-body">
+          <div class="car-category">Compact SUV · Petrol</div>
+          <div class="car-name">Tata Punch</div>
+          <div class="car-footer">
+            <div class="car-price">₹2,600<span>per day</span></div>
+            <button class="btn-car" style="background:#34c97e;" onclick="window.open('https://wa.me/919384302288?text=I want to book Tata Punch','_blank')">Book Now</button>
+          </div>
+          <div class="car-km-badge" style="background:rgba(52,201,126,0.12);border-color:rgba(52,201,126,0.25);color:#34c97e;">300 km included</div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-type-bar" style="background:#f0a500;"></div>
+        <div class="car-card-body">
+          <div class="car-category">SUV · Petrol/Diesel</div>
+          <div class="car-name">Hyundai Creta</div>
+          <div class="car-footer">
+            <div class="car-price">₹2,600<span>per day</span></div>
+            <button class="btn-car" style="background:#f0a500;" onclick="window.open('https://wa.me/919384302288?text=I want to book Hyundai Creta','_blank')">Book Now</button>
+          </div>
+          <div class="car-km-badge" style="background:rgba(240,165,0,0.12);border-color:rgba(240,165,0,0.25);color:#f0a500;">300 km included</div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-type-bar" style="background:#e63e2f;"></div>
+        <div class="car-card-body">
+          <div class="car-category">MPV · 7 Seater</div>
+          <div class="car-name">Toyota Innova</div>
+          <div class="car-footer">
+            <div class="car-price">₹3,800<span>per day</span></div>
+            <button class="btn-car" style="background:#e63e2f;" onclick="window.open('https://wa.me/919384302288?text=I want to book Toyota Innova','_blank')">Book Now</button>
+          </div>
+          <div class="car-km-badge" style="background:rgba(230,62,47,0.12);border-color:rgba(230,62,47,0.25);color:#e63e2f;">300 km included</div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-type-bar" style="background:#e63e2f;"></div>
+        <div class="car-card-body">
+          <div class="car-category">MPV · 7 Seater</div>
+          <div class="car-name">Maruti Ertiga</div>
+          <div class="car-footer">
+            <div class="car-price">₹3,800<span>per day</span></div>
+            <button class="btn-car" style="background:#e63e2f;" onclick="window.open('https://wa.me/919384302288?text=I want to book Maruti Ertiga','_blank')">Book Now</button>
+          </div>
+          <div class="car-km-badge" style="background:rgba(230,62,47,0.12);border-color:rgba(230,62,47,0.25);color:#e63e2f;">300 km included</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:24px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 20px;font-size:12px;color:rgba(255,255,255,0.45);">
+      ⛽ Fuel not included &nbsp;·&nbsp; 🛣️ Extra km charged beyond 300 km/day &nbsp;·&nbsp; 🪪 DL + Aadhaar mandatory &nbsp;·&nbsp; 📞 Call or WhatsApp to confirm availability
+    </div>
+  </div>
+</section>
+
+<!-- TERMS / RULES -->
+<section class="terms-bg" id="terms">
+  <div class="section-inner">
+    <span class="section-label" style="color:var(--accent);">Rental Rules</span>
+    <h2>Simple rules. Safe rides.</h2>
+    <div class="terms-grid">
+
+      <div class="term-card">
+        <div class="term-icon">⚡</div>
+        <div>
+          <h4>Speed Limit: 80 km/h</h4>
+          <p>Speed is monitored. <span class="term-highlight">Crossing 80 km/h = ₹50 charge per instance.</span> Stay safe, stay legal on mountain roads.</p>
+        </div>
+      </div>
+
+      <div class="term-card">
+        <div class="term-icon">🪪</div>
+        <div>
+          <h4>Documents Required</h4>
+          <p>Valid driving licence and Aadhaar card mandatory at pickup. Originals preferred; verified copies accepted.</p>
+        </div>
+      </div>
+
+      <div class="term-card">
+        <div class="term-icon">⛽</div>
+        <div>
+          <h4>Fuel</h4>
+          <p>Bikes handed over with a standard level of fuel. Return with the same level. Fuel cost is at your expense.</p>
+        </div>
+      </div>
+
+      <div class="term-card">
+        <div class="term-icon">💰</div>
+        <div>
+          <h4>Security Deposit</h4>
+          <p><span class="term-highlight">Aadhaar Card (Original) or College ID Card (Original) is mandatory.</span> If original documents are not available, a cash security deposit will be collected as per company policy.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section id="book" style="background:var(--soft);">
+  <div class="section-inner">
+    <span class="section-label">Book Your Ride</span>
+    <h2>Fill Your Details</h2>
+
+    <div style="background:var(--card);border-radius:16px;border:1px solid var(--border);overflow:hidden;max-width:680px;">
+
+      <!-- Form Header -->
+      <div style="background:var(--ink);padding:20px 28px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:24px;">🏍️🚗</span>
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.05em;">Dream Bike &amp; Car Rental</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;">Customer Booking Form</div>
+        </div>
+      </div>
+
+      <div style="padding:28px;">
+        <div id="booking-form">
+
+          <!-- Row: Name -->
+          <div style="margin-bottom:18px;">
+            <label style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Your Name <span style="color:var(--accent)">*</span></label>
+            <input id="f-name" type="text" placeholder="Enter your full name"
+              style="width:100%;height:44px;padding:0 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;"
+              onfocus="this.style.borderColor='#e63e2f'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'" />
+          </div>
+
+          <!-- Row: Phone -->
+          <div style="margin-bottom:18px;">
+            <label style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Phone Number <span style="color:var(--accent)">*</span></label>
+            <input id="f-phone" type="tel" placeholder="Enter your 10-digit mobile number"
+              style="width:100%;height:44px;padding:0 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;"
+              onfocus="this.style.borderColor='#e63e2f'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'" />
+          </div>
+
+          <!-- Row: College/Company -->
+          <div style="margin-bottom:18px;">
+            <label style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">College Name / Company Name</label>
+            <input id="f-college" type="text" placeholder="Enter your college or company name"
+              style="width:100%;height:44px;padding:0 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;"
+              onfocus="this.style.borderColor='#e63e2f'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'" />
+          </div>
+
+          <!-- Row: Address -->
+          <div style="margin-bottom:18px;">
+            <label style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">College Address / Company Address</label>
+            <input id="f-address" type="text" placeholder="Enter your college or company address"
+              style="width:100%;height:44px;padding:0 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;"
+              onfocus="this.style.borderColor='#e63e2f'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'" />
+          </div>
+
+          <!-- Row: Pickup & Return -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Pickup Date &amp; Time <span style="color:var(--accent)">*</span></label>
+              <input id="f-pickup" type="datetime-local"
+                style="width:100%;height:44px;padding:0 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;"
+                onfocus="this.style.borderColor='#e63e2f'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'" />
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Return Date &amp; Time <span style="color:var(--accent)">*</span></label>
+              <input id="f-return" type="datetime-local"
+                style="width:100%;height:44px;padding:0 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;"
+                onfocus="this.style.borderColor='#e63e2f'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'" />
+            </div>
+          </div>
+
+          <!-- Row: Bikes & Days -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">No. of Bikes <span style="color:var(--accent)">*</span></label>
+              <select id="f-bikes"
+                style="width:100%;height:44px;padding:0 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:white;transition:border-color 0.2s;"
+                onfocus="this.style.borderColor='#e63e2f'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'">
+                <option value="">Select</option>
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>5+</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">No. of Days <span style="color:var(--accent)">*</span></label>
+              <select id="f-days"
+                style="width:100%;height:44px;padding:0 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:white;transition:border-color 0.2s;"
+                onfocus="this.style.borderColor='#e63e2f'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'">
+                <option value="">Select</option>
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option><option>7</option><option>7+</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Security Deposit Note -->
+          <div style="background:#fff8e1;border:1px solid #f0d090;border-radius:8px;padding:14px 16px;margin-bottom:22px;display:flex;gap:10px;align-items:flex-start;">
+            <span style="font-size:18px;flex-shrink:0;">⚠️</span>
+            <div style="font-size:12px;color:#7a5c00;line-height:1.6;">
+              <strong style="display:block;margin-bottom:2px;">Security Deposit Required</strong>
+              Aadhaar Card (Original) <strong>or</strong> College ID Card (Original) is mandatory at pickup.
+              If originals are not available, a cash deposit will be collected as per company policy.
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button onclick="submitBooking()"
+            style="width:100%;height:48px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;letter-spacing:0.03em;transition:background 0.2s;"
+            onmouseover="this.style.background='#c0321f'" onmouseout="this.style.background='var(--accent)'">
+            📲 Send Booking via WhatsApp
+          </button>
+
+          <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px;">
+            Your details will be sent to us on WhatsApp. We'll confirm your booking within minutes.
+          </p>
+        </div>
+
+        <!-- Success State -->
+        <div id="booking-success" style="display:none;text-align:center;padding:32px 0;">
+          <div style="font-size:48px;margin-bottom:16px;">✅</div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;margin-bottom:8px;">Booking Sent!</h3>
+          <p style="font-size:14px;color:var(--muted);max-width:320px;margin:0 auto 20px;">Your details have been sent to us on WhatsApp. We'll confirm shortly.</p>
+          <button onclick="resetForm()"
+            style="background:var(--ink);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">
+            Make Another Booking
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function submitBooking() {
+    const name    = document.getElementById('f-name').value.trim();
+    const phone   = document.getElementById('f-phone').value.trim();
+    const college = document.getElementById('f-college').value.trim();
+    const address = document.getElementById('f-address').value.trim();
+    const pickup  = document.getElementById('f-pickup').value;
+    const ret     = document.getElementById('f-return').value;
+    const bikes   = document.getElementById('f-bikes').value;
+    const days    = document.getElementById('f-days').value;
+
+    if (!name || !phone || !pickup || !ret || !bikes || !days) {
+      alert('Please fill in all required fields before submitting.');
+      return;
+    }
+
+    const fmt = (dt) => {
+      if (!dt) return 'N/A';
+      const d = new Date(dt);
+      return d.toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    };
+
+    const msg =
+`🏍️ *DREAM BIKE RENTAL — New Booking*
+
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+🏫 *College / Company:* ${college || 'N/A'}
+📍 *Address:* ${address || 'N/A'}
+📅 *Pickup:* ${fmt(pickup)}
+🔁 *Return:* ${fmt(ret)}
+🚲 *No. of Bikes:* ${bikes}
+📆 *No. of Days:* ${days}
+
+_Sent via Dream Bike Rental_`;
+
+    const waNumber = '919384302288';
+    const waURL = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    window.open(waURL, '_blank');
+
+    document.getElementById('booking-form').style.display = 'none';
+    document.getElementById('booking-success').style.display = 'block';
+  }
+
+  function resetForm() {
+    ['f-name','f-phone','f-college','f-address','f-pickup','f-return'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('f-bikes').value = '';
+    document.getElementById('f-days').value = '';
+    document.getElementById('booking-form').style.display = 'block';
+    document.getElementById('booking-success').style.display = 'none';
+  }
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">Dream<span style="color:var(--accent)">Bike</span> Rental</div>
+      <p>Coimbatore's home for road-tested motorcycles. Family-run since 2018. Your gateway to the Western Ghats.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Follow Us</h5>
+      <ul>
+        <li><a href="https://www.instagram.com/Coimbatore_bike_Rental" target="_blank" style="color:rgba(255,255,255,0.55);text-decoration:none;">📸 @Coimbatore_bike_Rental</a></li>
+        <li><a href="https://wa.me/919384302288" target="_blank" style="color:rgba(255,255,255,0.55);text-decoration:none;">💬 WhatsApp Us</a></li>
+        <li><a href="tel:+919384302288" style="color:rgba(255,255,255,0.55);text-decoration:none;">📞 +91 93843 02288</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Rental Terms</h5>
+      <ul>
+        <li>Valid DL &amp; Aadhaar required</li>
+        <li>Unlimited kilometres</li>
+        <li>24-hour rental slots</li>
+        <li>Speed limit 80 km/h</li>
+        <li>Helmet included</li>
+        <li>Pickup &amp; drop chargeable</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Dream Bike Rental. Coimbatore, Tamil Nadu.</p>
+    <div>
+      <a href="https://www.instagram.com/Coimbatore_bike_Rental" target="_blank">📸 Instagram</a>
+      <a href="https://wa.me/919384302288" target="_blank">💬 WhatsApp</a>
+      <a href="tel:+919384302288">📞 +91 93843 02288</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919384302288" class="wa-float" title="Book on WhatsApp">💬</a>
+
+</body>
+</html>
